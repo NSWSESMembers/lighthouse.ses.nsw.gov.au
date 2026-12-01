@@ -18,6 +18,12 @@ section of the LAD guide with a full /preview/guides/lad/... URL.
 The home page shows the first three `##` entries, so keep the title short.
 -->
 
+## SES cluster boundaries layer
+
+*1 December 2026*
+
+- **New NSW SES Cluster Boundaries layer.** Under **NSW SES Geoservices** in the Layers menu, it shows each SES cluster's boundary and name. The unit boundaries in **Unit/Zone Boundaries Hybrid** are also up to date, including Blue Mountains East and Blue Mountains West. See [Overlay Notes](/preview/guides/lad/situation-map.html#overlay-notes).
+
 ## Aircraft on the LAD map
 
 *30 November 2026*

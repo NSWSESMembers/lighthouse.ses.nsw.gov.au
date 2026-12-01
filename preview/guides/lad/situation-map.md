@@ -148,6 +148,7 @@ The layers refresh every 5 to 15 minutes while they're on. If a council's system
 
 - **Filtered Unit Boundaries**: a pink outline around your filtered headquarters.
 - **NSW SES Zone Boundaries**: SES zone boundaries.
+- **NSW SES Cluster Boundaries**: SES cluster boundaries, with each cluster's name.
 - **Unit/Zone Boundaries Hybrid**: SES zone and unit boundaries.
 - **SES Units**: the location of every SES unit headquarters.
 - **Active FRAOs**: active FRAO declarations, from the Beacon FRAO register.
