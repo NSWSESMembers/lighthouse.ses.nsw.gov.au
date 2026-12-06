@@ -27,6 +27,12 @@ The minimap in the bottom right shows the current view in context of the wider a
 
 Hold <kbd>Space</kbd> to temporarily hide all popups; release to bring them back.
 
+### Moving a Popup
+
+If a popup covers part of the map you need to see, drag it out of the way. With a mouse, drag any blank part of the popup (the pointer turns into a hand); dragging across text still selects it so you can copy it. You can also drag the grip (six dots) under the cross in the top right, which is the way to move a popup on a touch screen. A moved popup stays where you put it next to its marker as you pan and zoom, and a dashed line joins it to the marker. Close the popup, or click its marker again, and next time it opens in the normal place.
+
+![A popup moved aside by its grip, with a dashed line back to its marker](images/popup-moved.png)
+
 ### Measuring Tool
 
 Measure distances between multiple points. Several separate measurements can be on the map at once.
@@ -92,7 +98,7 @@ Some overlays drop their own markers on the map. Click one to open a popup with 
 | **EPA Contamination Sites** | Red dot | Site name, address, activity type and management class |
 | **NSW Declared Dams** | Blue dot | Dam name, place, owner and declared status |
 | **Power Outages (Unplanned)** and **(Planned, next 48 hrs)** | Warning triangle with a lightning bolt: yellow with a red border (unplanned) or white with a blue border (planned). Where the company maps the outage area, it's shaded in the border colour | The power company, customers affected, status, cause, suburbs (and streets for Ausgrid), when it started or starts, the estimated restore time and the company's faults number |
-| **Council Flood Cameras** (Tweed, Clarence Valley, Bellingen, Coffs Harbour) | A blue camera drawn from above, turned the way it looks, with a cone showing its view about 150 m out (drawn to scale, so it only appears once you zoom in to suburb level). A camera whose direction isn't known yet is upright with no cone. A dashed outline means the council doesn't publish where the camera is, so its position is approximate | The camera's latest image and when it was taken, with a warning if it's more than 45 minutes old. Links to the camera's time lapse, its river gauge or the council's live video, where there is one |
+| **Council Flood Cameras** (Tweed, Clarence Valley, Bellingen, Coffs Harbour, Lismore, Byron) | A blue camera drawn from above, turned the way it looks, with a cone showing its view about 150 m out (drawn to scale, so it only appears once you zoom in to suburb level). A camera whose direction isn't known yet is upright with no cone. A dashed outline means the council doesn't publish where the camera is, so its position is approximate | The camera's latest image and when it was taken, with a warning if it's more than 45 minutes old. Links to the camera's time lapse, its river gauge or the council's live video, where there is one |
 | **Parramatta Flood Impacts (forecast next ~12 hrs)** | A round icon for the type of asset (road or crossing, houses, healthcare, landmark, levee, bushland): large and red if it's forecast to flood, small and white if not | The asset, whether the council's flood model forecasts it flooded in its current run, and the run's times |
 
 **Transport NSW Incidents** shows both incidents managed by Transport NSW and road closures and hazards reported by local councils. Council reports are often regional road closures, such as flooded causeways, that don't appear as Transport NSW incidents. Council roadworks are left out. Where Transport NSW maps the affected stretch of road or area, it's drawn as a coloured line or shaded area, coloured as on Live Traffic NSW: blue for flooding and weather, dark red for fire and heavy impact, orange for moderate and grey for low impact. Click a line or area for the same details.
@@ -111,6 +117,7 @@ Most layers are described by their name. Those that need more explanation:
 
 - **Incidents**: shows or hides every incident marker, along with their [status indicators](#incident-status-on-markers). Focusing an incident from an [alert](interface.md#alerts), the Incident Register or [Spotlight](spotlight.md) turns the layer back on.
 - **Aircraft**: tracked firefighting and emergency planes and helicopters from Beacon, in and around NSW, updated every minute. While an aircraft is moving, it turns the way it's heading, with a line out the front that gets longer the faster it goes. Its registration is shown beside it. Parked aircraft stay on the map at their last position, greyed out once their last position is more than 30 minutes old. An aircraft sending a distress signal is red and drawn above the others. Hover over one for its name.
+- **Enroute Team Lines (Varley Lines)**: a dashed teal line from each Enroute team's asset to the incident it's heading to, with arrows along it pointing towards the incident. It's redrawn as the team's status and asset position change. Only teams and incidents shown in LAD get a line, and only teams with a matched asset that has a position (the team's [default asset](team-register.md#default-asset) if it has more than one). The line is faded when the asset's position is more than 15 minutes old. Hover over a line for the team, the incident, the straight-line distance and how old the position is. It's off until you turn it on.
 
 **Terrain**
 
@@ -140,7 +147,7 @@ Data from councils' own flood systems, through Lighthouse's backend. Anything ma
   - **Parramatta Flood Hazard H1–H6 (forecast max, ~36 hrs)**: the national flood hazard categories H1 (generally safe) to H6 (unsafe for vehicles and people, buildings may fail), worked out from the model's forecast maximum depth and speed of water over its whole run, on a grid of about 25 m. A key shows on the map while it's on. Click a shaded square for its forecast depth and velocity. Rivers, lakes and basins always show H5–H6 because they're deep even in dry weather.
   - **Parramatta Rainfall since 9am** and **Parramatta Rainfall forecast next 3 hrs**: each catchment shaded on the FloodSmart rainfall scale, with its total in mm. Click a catchment for both totals.
 - **Northern Beaches FLASH**: **Northern Beaches Rainfall since 9am** and **forecast next 3 hrs**, the same as Parramatta's, from Northern Beaches Council's FLASH dashboard.
-- **Council Flood Cameras**: councils' flood monitoring cameras at bridges, causeways and flood-prone roads, one layer per council: **Tweed Flood Cameras**, **Clarence Valley Flood Cameras**, **Bellingen Flood Cameras** and **Coffs Harbour Flood Cameras**. Turning a layer on only shows where the cameras are. A camera's latest image is loaded when you click it, so the councils' sites aren't asked for images nobody looks at. Most cameras take a picture every 15 to 30 minutes, or hourly, and more often during a flood. Some only have the time stamped on the image itself. Seven of Clarence Valley's cameras are only published as one live video: their pictures are taken from that video when you click, and a camera that's switched off says so. The images are automated and not checked by the council.
+- **Council Flood Cameras**: councils' flood monitoring cameras at bridges, causeways and flood-prone roads, one layer per council: **Tweed Flood Cameras**, **Clarence Valley Flood Cameras**, **Bellingen Flood Cameras**, **Coffs Harbour Flood Cameras**, **Lismore Flood Cameras** and **Byron Flood Cameras**. Turning a layer on only shows where the cameras are. A camera's latest image is loaded when you click it, so the councils' sites aren't asked for images nobody looks at. Most cameras take a picture every 15 to 30 minutes, or hourly, and more often during a flood. Lismore's take one twice a day until they detect rising water, then every 15 minutes, so check the time on the image. Some only have the time stamped on the image itself. Seven of Clarence Valley's cameras are only published as one live video: their pictures are taken from that video when you click, and a camera that's switched off says so. The images are automated and not checked by the council.
 
 The layers refresh every 5 to 15 minutes while they're on. If a council's system stops responding, the last data Lighthouse loaded stays on the map.
 
@@ -214,11 +221,9 @@ Clicking an incident opens its popup and selects it in the Incident Register. Th
 - Date and time received
 - Assigned HQ
 
-Close the popup with the cross in its top right, or by clicking elsewhere on the map. When your mouse moves off the popup it becomes slightly transparent so you can see the map behind it.
+Close the popup with the cross in its top right, or by clicking elsewhere on the map. Drag a blank part of the popup, or the grip under the cross, to [move it](#moving-a-popup) out of the way. When your mouse moves off the popup it becomes slightly transparent so you can see the map behind it.
 
 ![Incident popup](images/incident-popup.jpg)
-
-An incident popup can also be dragged onto a team in the Team Register to [task that team](tasking.md#drag--drop-team-tasking).
 
 ### Incident Popup Actions
 

@@ -57,9 +57,13 @@ With Live Updates off, LAD reloads every minute, whatever this is set to. Expand
 
 How far back to load data. The default is **1 week** — incidents and teams older than one week are not synced into LAD.
 
+**Today** loads everything since midnight this morning. The other settings count back from the current time, so **1 day** is the last 24 hours.
+
 ### Lookahead
 
 Whether incidents or teams created in the future are synced into LAD. The default is **None**.
+
+With **None**, LAD loads up to midnight tonight. A lookahead of 1 day or more counts forward from the current time.
 
 ### Live Updates
 
@@ -156,7 +160,7 @@ These options only show while **Spread out overlapping asset markers** is on.
 
 #### Recent Travel
 
-- **Show a breadcrumb trail for the selected asset** (on by default). While a vehicle's popup is open, a fading line through its recent positions shows where it has come from. See [Asset Breadcrumb Trails](assets.md#asset-breadcrumb-trails). Trails are kept only in this browser. Turning this off clears them.
+- **Show a breadcrumb trail for the selected or hovered asset** (on by default). While a vehicle's popup is open, or the mouse is over its marker, a fading line through its recent positions shows where it has come from. See [Asset Breadcrumb Trails](assets.md#asset-breadcrumb-trails). Trails are kept only in this browser. Turning this off clears them.
 - **Trail length** sets how far back the trail goes, from **15 minutes** to **2 hours**. The default is **30 minutes**. Vehicles report their position every few minutes, so a longer trail shows more of the route.
 
 #### Capability Codes
@@ -243,7 +247,7 @@ Set separate weights for **Rescue** and **Standard** (non-rescue) incidents, bal
 
 ## Sharing Configurations
 
-**Share** generates a code that captures your current filters and settings. Another user can click **Load**, enter the code and click **Go** to apply the same configuration.
+**Share** generates a code that captures your current filters and settings, and your map: which layers are switched on, the basemap and whether incidents are shown. Another user can click **Load**, enter the code and click **Go** to apply the same configuration. Layers they don't have, such as a collaborative layer they aren't subscribed to, are skipped, and their [layer presets](situation-map.md#layer-presets) stay their own.
 
 Production, Train, Test and Dev Beacon each keep their own Configuration, so changes on one don't affect the others. Loading a code replaces the Configuration for the Beacon you're on.
 

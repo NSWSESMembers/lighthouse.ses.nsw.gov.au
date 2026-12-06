@@ -18,9 +18,51 @@ section of the LAD guide with a full /preview/guides/lad/... URL.
 The home page shows the first three `##` entries, so keep the title short.
 -->
 
-## No false login banner from asset feeds
+## Shared configurations include map layers
+
+*6 December 2026*
+
+- **Sharing a LAD configuration now shares your map too.** The code from **Share** now also captures which map layers are switched on, the basemap and whether incidents are shown, so whoever loads it sees the same map as you. Before, it only carried the layer order and transparency, and the other operator kept their own layers. Codes shared before this change still load, and leave the map as it was. See [Sharing Configurations](/preview/guides/lad/configuration.html#sharing-configurations).
+
+## Lismore and Byron flood cameras
+
+*6 December 2026*
+
+- **Lismore City Council's flood cameras on the LAD map.** Under **Council Systems** › **Council Flood Cameras**, **Lismore Flood Cameras** shows the council's cameras at Wyrallah Road (Monaltrie), Boatharbour Road (Boat Harbour) and Nimbin Road (Coffee Camp). Click one for its latest image. They take a picture twice a day until they detect rising water, then every 15 minutes, so check the time on the image. See [Clickable Overlay Markers](/preview/guides/lad/situation-map.html#clickable-overlay-markers).
+- **Byron Shire Council's flood cameras on the LAD map.** **Byron Flood Cameras**, in the same place, shows the council's four cameras around Mullumbimby: Mullumbimby Road, Left Bank Road, Main Arm Road and Myocum Road. They take a picture every 15 minutes, and the time is on the image. See [Clickable Overlay Markers](/preview/guides/lad/situation-map.html#clickable-overlay-markers).
+
+## Move map popups out of the way
 
 *5 December 2026*
+
+- **Drag a LAD map popup out of the way.** Drag any blank part of a popup on the Situation Map, or the grip (six dots) under its cross, to move it off whatever it's covering. Dragging across text still selects it. A moved popup stays next to its marker as you pan and zoom, with a dashed line back to the marker, and opens in the normal place again next time. See [Moving a Popup](/preview/guides/lad/situation-map.html#moving-a-popup).
+- **Incident popups no longer task a team by dragging.** Dragging an incident popup now moves it. To task by dragging, drag the incident's row in the Incident Register onto a team instead. See [Drag & Drop Team Tasking](/preview/guides/lad/tasking.html#drag--drop-team-tasking).
+
+## Incident type matches in team taskings
+
+*5 December 2026*
+
+- **Team taskings show the incident type the same way as the incident list.** The **Taskings** list in an expanded team, and the taskings in an asset's popup, showed the full type without its category, such as *Storm*, where the incident list showed *Storm-2*. They now show the same short type and category as the incident list, such as *Storm-2* or *Flood Evac-1*. See [Team Taskings](/preview/guides/lad/team-register.html#team-taskings).
+
+## Hover for an asset's trail in LAD
+
+*5 December 2026*
+
+- **Hover over an asset to see where it has been.** An asset's breadcrumb trail used to show only while its popup was open. Now it also shows while the mouse is over its marker, so you can check a vehicle's recent travel without opening it. See [Asset Breadcrumb Trails](/preview/guides/lad/assets.html#asset-breadcrumb-trails).
+
+## Today means today in LAD
+
+*5 December 2026*
+
+- **Add any number of minutes to an ETA or ETC.** Under the +5m to +1h buttons, type a number of minutes in **Or add minutes** and press Enter or **Add**, instead of typing the whole time. It adds on top of the time picked so far, the same as the buttons. It's in the status menu (going **En route** or **On site**), in **Change ETA** / **Change ETC**, and when changing a team's status from **New Radio Log** or **New Ops Log**, where the ETA and ETC now look and work the same as in the status menu (the quick buttons there were +1 to +60). See [Tasking](/preview/guides/lad/tasking.html#tasking-status).
+- **History set to Today now loads from midnight.** LAD counted back from the current time, so with **Today** it loaded next to nothing. Now it loads everything since midnight this morning. With **Lookahead** set to **None**, LAD also loads up to midnight tonight, where before it stopped at the current time. See [History](/preview/guides/lad/configuration.html#history).
+- **New Enroute Team Lines (Varley Lines) layer.** Under **Markers** in the Layers menu, **Enroute Team Lines (Varley Lines)** draws a dashed line from each Enroute team's asset to the incident it's heading to, with arrows pointing towards the incident, and keeps it up to date as the team moves. Hover over a line for the distance and how old the asset's position is. See [Overlay Notes](/preview/guides/lad/situation-map.html#overlay-notes).
+- **No more freezes when lots changes at once.** When a refresh or live update changed many incidents or teams together, the map and registers could freeze for a second or more while every changed value flashed. The flashes look the same, but now cost almost nothing, so the map keeps moving.
+- **ETAs and ETCs set elsewhere now show straight away.** When a team's status or ETA/ETC was changed in Beacon or by another LAD user, Live Updates brought the new status but not the ETA or ETC, so the team showed no countdown, and wasn't counted as overdue, until LAD next reloaded. The time the status was set also stayed at the previous status's time. Now both arrive within a second or two. An ETA or ETC you set yourself also shows as soon as Beacon accepts it. See [Arrival and Completion Times](/preview/guides/lad/tasking.html#arrival-and-completion-times).
+
+## No false login banner from asset feeds
+
+*5 December 2026 · [v2026.12.05](https://github.com/NSWSESMembers/Lighthouse/releases/tag/v2026.12.05)*
 
 - **The Beacon login banner no longer shows when only the asset feeds are refused.** Beacon refuses the radio and telematics asset feeds for some logins that otherwise work, and LAD took that as an expired login, so it showed the red banner and said the whole page might be out of date. Now the asset layers just stay empty and the banner only shows when the rest of Beacon refuses LAD's login. See [Beacon Login](/preview/guides/lad/configuration.html#beacon-login).
 
