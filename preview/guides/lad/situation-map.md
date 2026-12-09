@@ -86,7 +86,7 @@ The Layers button <img class="icon" src="images/icon-layers.png" alt="Layers" he
 
 Some overlays drop their own markers on the map. Click one to open a popup with more detail.
 
-![Overlay markers on the map: an SES unit HQ, a council report, a traffic incident, a HazardWatch warning and a traffic camera](images/overlay-markers.png)
+![Overlay markers on the map: an SES unit HQ, a council report, an RFS fire, a traffic incident, a HazardWatch warning and a traffic camera](images/overlay-markers.png)
 
 | Overlay | Marker | Click it to see |
 | --- | --- | --- |
@@ -94,6 +94,7 @@ Some overlays drop their own markers on the map. Click one to open a popup with 
 | **Aircraft** | A small lime plane or helicopter outlined in black, with its registration beside it. While it's moving, it's turned the way it's heading, with a line out the front that gets longer the faster it goes. Grey when its position is more than 30 minutes old, red for a distress signal | The aircraft's name, type, registration, altitude (metres) and speed (km/h) as reported by its tracker, when its position was last reported, and its last event (such as take-off, landing or engine off) and when |
 | **Transport NSW Cameras** | Camera icon | What the camera faces and its latest image (click the image to enlarge it) |
 | **HazardWatch Active Warnings** | Warning icon in the middle of each warning area | The full published warning. Clicking anywhere in the area also works |
+| **RFS Fires Near Me** | Warning triangle with a flame, coloured for the fire's alert level: yellow (Advice), orange (Watch and Act) or red (Emergency Warning). Incidents with no alert level get a white diamond with a blue flame. Where the RFS has mapped the fire, its area is shaded grey with an outline in the same colour | The alert level, location, council area, status, type, size, responsible agency and when it was last updated, with a link to the major fire update when there is one |
 | **SES Units** | SES logo at each unit headquarters | The unit's status (Monitoring, Not Monitoring or Unavailable), its active teams and incidents, SRB accreditations and contacts |
 | **EPA Contamination Sites** | Red dot | Site name, address, activity type and management class |
 | **NSW Declared Dams** | Blue dot | Dam name, place, owner and declared status |
@@ -117,7 +118,7 @@ Most layers are described by their name. Those that need more explanation:
 
 - **Incidents**: shows or hides every incident marker, along with their [status indicators](#incident-status-on-markers). Focusing an incident from an [alert](interface.md#alerts), the Incident Register or [Spotlight](spotlight.md) turns the layer back on.
 - **Aircraft**: tracked firefighting and emergency planes and helicopters from Beacon, in and around NSW, updated every minute. While an aircraft is moving, it turns the way it's heading, with a line out the front that gets longer the faster it goes. Its registration is shown beside it. Parked aircraft stay on the map at their last position, greyed out once their last position is more than 30 minutes old. An aircraft sending a distress signal is red and drawn above the others. Hover over one for its name.
-- **Enroute Team Lines (Varley Lines)**: a dashed teal line from each Enroute team's asset to the incident it's heading to, with arrows along it pointing towards the incident. It's redrawn as the team's status and asset position change. Only teams and incidents shown in LAD get a line, and only teams with a matched asset that has a position (the team's [default asset](team-register.md#default-asset) if it has more than one). The line is faded when the asset's position is more than 15 minutes old. Hover over a line for the team, the incident, the straight-line distance and how old the position is. It's off until you turn it on.
+- **Enroute Team Lines (Varley Lines)**: a dashed teal line from each Enroute team's asset to the incident it's heading to, with arrows along it pointing towards the incident. It's redrawn as the team's status and asset position change. Only teams and incidents shown in LAD get a line, and only teams with a matched asset that has a position (the team's [default asset](team-register.md#default-asset) if it has more than one). The line is faded when the asset's position is more than 15 minutes old. Hover over a line for the team, the incident, the straight-line distance and how old the position is. It's on by default; turn it off in the Layers menu if you don't want it.
 
 **Terrain**
 
@@ -163,6 +164,7 @@ The layers refresh every 5 to 15 minutes while they're on. If a council's system
 **Warnings**
 
 - **HazardWatch Active Warnings**: flood, tsunami, severe weather, coastal erosion and snow warnings. Click a warning to see the published product details. Refer to the Public Information Manual for more on warnings.
+- **RFS Fires Near Me**: the fires and other incidents on the NSW Rural Fire Service's Fires Near Me map, with their alert level and mapped fire area. It refreshes every 5 minutes while it's on. It's a copy of the public feed and can lag behind it, so check [Fires Near Me](https://www.rfs.nsw.gov.au/fire-information/fires-near-me) before acting on a fire.
 - **BOM Land Warnings**: BOM's current flood warnings, flood watches, severe weather, severe thunderstorm and fire weather warnings, drawn by BOM in its own colours. It's a picture only: clicking a warning area doesn't open a popup.
 - **BOM Severe Thunderstorm Warning**: the areas under a current severe thunderstorm warning.
 - **BOM Severe Thunderstorm Cells**: the storm cells named in those warnings, with an arrow for the direction each is moving and the time of the cell's position (UTC).
@@ -295,6 +297,8 @@ Incidents can be clustered to make them easier to access and to deal with overla
 Clusters display as a hexagon. The number inside is the number of incidents in the cluster; a **red** number means at least one is a rescue incident.
 
 The border works like a pie chart of incident priorities, using the same colours as the [Legend](#legend). For example, a cluster of 20 incidents with a border that is half green, a quarter blue and a quarter yellow contains 10 general, 5 immediate and 5 priority incidents.
+
+Click a cluster to zoom in to its incidents. When they share an address, zooming can't separate them, so they spread out around the cluster instead and each can be clicked. Click the cluster again, click the map or press **Esc** to bring them back together.
 
 Clustering settings are under [Incident Marker Clustering](configuration.md#incident-marker-clustering).
 
