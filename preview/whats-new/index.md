@@ -32,7 +32,9 @@ on the line under their bullet, after a <br>. The home page shows the first thre
   ![The status menu opened from a team's status in an incident's map popup](images/popup-status-menu.png)
 - **See who owns an asset by hovering over it.** Turn on **Hover Details** in the Configuration screen, under **Map markers** › **Asset markers**, and hovering the mouse over an asset marker on the LAD map shows the unit that owns the asset and its type, with the class for a vessel (such as **Vessel · Class 3**), without opening its popup. It's off by default. See [Asset Hover Details](/preview/guides/lad/assets.html#asset-hover-details).<br>
   ![Hover Details over a vessel's marker: the owning unit, then Vessel · Class 4](images/asset-hover-details.png)
+- **BOM Flood Levels is now BOM River Observations, with water levels.** The layer under **Radar & Observations** in the Layers menu has been renamed to match BOM's name for it, and now labels each river gauge with its name and latest water level in metres, as well as its flood class and whether the river is rising or falling. See [Overlay Notes](/preview/guides/lad/situation-map.html#overlay-notes).
 - **No more stray grey box on the minimap.** After zooming and panning the LAD map quickly, a grey box could be left on the minimap until you next dragged it. The grey box now shows only while you drag the minimap itself. See [Minimap](/preview/guides/lad/situation-map.html#minimap).
+- **Holding Space hides LAD map popups again.** Holding **Space** to see the map under the popups had stopped working for incident, asset and overlay popups. It now hides them all again until you let go. See [Hiding All Popups](/preview/guides/lad/situation-map.html#hiding-all-popups).
 
 ### Lighthouse menu in Beacon
 
