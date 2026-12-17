@@ -1,7 +1,7 @@
 # Pages with front matter use _layouts/default.html (or a layout built on it).
 # map.html and activity/ have no front matter, so Jekyll copies them through unchanged.
 title: Lighthouse
-description: Lighthouse is a browser extension, built by NSW SES volunteers, that adds tools and shortcuts to Beacon.
+description: Lighthouse is a browser extension, built by NSW SES volunteers and staff, that adds tools and shortcuts to Beacon.
 
 install_url: https://chromewebstore.google.com/detail/lighthouse/eheijalihofgiaoeanmnjceefmcpajnb
 install_dev_url: https://chromewebstore.google.com/detail/lighthouse-development-pr/jcmiinngebdojjbcjlpjpdhiankmjbda
