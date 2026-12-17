@@ -23,6 +23,7 @@
 			</a>
 			<nav class="site-nav" aria-label="Site">
 				<a href="/"{% if page.url == "/" or page.url == "/index.html" %} aria-current="page"{% endif %}>Home</a>
+				<a href="/about/"{% if page.url contains "/about/" %} aria-current="page"{% endif %}>What is Lighthouse?</a>
 				<a href="/whats-new/"{% if page.url contains "/whats-new/" %} aria-current="page"{% endif %}>What's New</a>
 				<a href="/guides.html"{% if page.url contains "/guides" %} aria-current="page"{% endif %}>User Guides</a>
 				<a href="/#help">Help</a>
