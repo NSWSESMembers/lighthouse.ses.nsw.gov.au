@@ -1,0 +1,27 @@
+{% comment %}
+	One guide's card on the Guides page: {% include guide-card.html guide=g %}.
+	Nothing until the guide has pages synced here. The first card on the page is
+	the featured one (`shown` counts them).
+{% endcomment %}
+{% assign g_root = "/guides/" | append: include.guide.key | append: "/" %}
+{% assign g_preview_root = "/preview/guides/" | append: include.guide.key | append: "/" %}
+{% assign g_pages = site.pages | where: "guide_root", g_root | where_exp: "p", "p.nav_order" %}
+{% assign g_preview_pages = site.pages | where: "guide_root", g_preview_root | where_exp: "p", "p.nav_order" %}
+{% if g_pages.size > 0 or g_preview_pages.size > 0 %}
+<div class="card guide-card{% if shown == 0 %} card-featured{% endif %}">
+	<div class="feature-icon">{% include guide-icon.html icon=include.guide.icon %}</div>
+	<h3>{% if g_pages.size > 0 %}<a class="card-title-link" href="{{ g_root }}">{{ include.guide.title }}</a>{% else %}<a class="card-title-link" href="{{ g_preview_root }}">{{ include.guide.title }}</a>{% endif %}</h3>
+	<p>{{ include.guide.description }}</p>
+	{% unless g_pages.size > 0 %}<p class="meta card-foot">New in Lighthouse Development Preview</p>{% endunless %}
+	<p class="guide-links">
+		{% if g_pages.size > 0 %}
+		<a href="{{ g_root }}">Read the guide →</a>
+		<a href="{{ g_root }}print.html">Print</a>
+		{% endif %}
+		{% if g_preview_pages.size > 0 and site.data.lad_guide_preview %}
+		<a href="{{ g_preview_root }}">Development Preview</a>
+		{% endif %}
+	</p>
+</div>
+{% assign shown = shown | plus: 1 %}
+{% endif %}

@@ -95,6 +95,24 @@ defaults:
       site_root: ""
       stamp_data: lad_guide
   - scope:
+      path: "guides/iap"
+    values:
+      layout: guide
+      guide: iap
+      title_suffix: IAP Generator Guide
+      guide_root: /guides/iap/
+      site_root: ""
+      stamp_data: lad_guide
+  - scope:
+      path: "guides/sitrep"
+    values:
+      layout: guide
+      guide: sitrep
+      title_suffix: SITREP Generator Guide
+      guide_root: /guides/sitrep/
+      site_root: ""
+      stamp_data: lad_guide
+  - scope:
       path: "whats-new"
     values:
       layout: whats-new
@@ -161,6 +179,26 @@ defaults:
       guide: teams
       title_suffix: Team Summary Guide (Dev Preview)
       guide_root: /preview/guides/teams/
+      site_root: /preview
+      stamp_data: lad_guide_preview
+      preview: true
+  - scope:
+      path: "preview/guides/iap"
+    values:
+      layout: guide
+      guide: iap
+      title_suffix: IAP Generator Guide (Dev Preview)
+      guide_root: /preview/guides/iap/
+      site_root: /preview
+      stamp_data: lad_guide_preview
+      preview: true
+  - scope:
+      path: "preview/guides/sitrep"
+    values:
+      layout: guide
+      guide: sitrep
+      title_suffix: SITREP Generator Guide (Dev Preview)
+      guide_root: /preview/guides/sitrep/
       site_root: /preview
       stamp_data: lad_guide_preview
       preview: true

@@ -1,0 +1,9 @@
+---
+layout: null
+permalink: /preview/guides/iap/search.json
+# Lives outside preview/guides/iap/ because the Lighthouse sync replaces that folder.
+guide: iap
+guide_root: /preview/guides/iap/
+preview: true
+---
+{% include guide-search-index.json %}

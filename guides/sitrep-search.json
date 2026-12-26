@@ -1,0 +1,8 @@
+---
+layout: null
+permalink: /guides/sitrep/search.json
+# Lives outside guides/sitrep/ because the Lighthouse sync replaces that folder.
+guide: sitrep
+guide_root: /guides/sitrep/
+---
+{% include guide-search-index.json %}
