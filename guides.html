@@ -20,28 +20,7 @@ description: Guides for using Lighthouse with Beacon.
 	<div class="grid">
 		{% assign shown = 0 %}
 		{% for g in site.data.guides %}
-		{% assign g_root = "/guides/" | append: g.key | append: "/" %}
-		{% assign g_preview_root = "/preview/guides/" | append: g.key | append: "/" %}
-		{% assign g_pages = site.pages | where: "guide_root", g_root | where_exp: "p", "p.nav_order" %}
-		{% assign g_preview_pages = site.pages | where: "guide_root", g_preview_root | where_exp: "p", "p.nav_order" %}
-		{% if g_pages.size > 0 or g_preview_pages.size > 0 %}
-		<div class="card guide-card{% if shown == 0 %} card-featured{% endif %}">
-			<div class="feature-icon">{% include guide-icon.html icon=g.icon %}</div>
-			<h3>{% if g_pages.size > 0 %}<a class="card-title-link" href="{{ g_root }}">{{ g.title }}</a>{% else %}<a class="card-title-link" href="{{ g_preview_root }}">{{ g.title }}</a>{% endif %}</h3>
-			<p>{{ g.description }}</p>
-			{% unless g_pages.size > 0 %}<p class="meta card-foot">New in Lighthouse Development Preview</p>{% endunless %}
-			<p class="guide-links">
-				{% if g_pages.size > 0 %}
-				<a href="{{ g_root }}">Read the guide →</a>
-				<a href="{{ g_root }}print.html">Print</a>
-				{% endif %}
-				{% if g_preview_pages.size > 0 and site.data.lad_guide_preview %}
-				<a href="{{ g_preview_root }}">Development Preview</a>
-				{% endif %}
-			</p>
-		</div>
-		{% assign shown = shown | plus: 1 %}
-		{% endif %}
+		{% unless g.category %}{% include guide-card.html guide=g %}{% endunless %}
 		{% endfor %}
 		<a class="card" href="/whats-new/">
 			<div class="feature-icon">{% include guide-icon.html icon="star" %}</div>
@@ -49,4 +28,18 @@ description: Guides for using Lighthouse with Beacon.
 			<p>Changes in each Lighthouse release, newest first.</p>
 		</a>
 	</div>
+
+	{% comment %} Guides with a category, under its heading once any of them has pages. {% endcomment %}
+	{% assign categories = site.data.guides | map: "category" | compact | uniq %}
+	{% for category in categories %}
+	{% assign in_category = site.data.guides | where: "category", category %}
+	{% capture cards %}{% for g in in_category %}{% include guide-card.html guide=g %}{% endfor %}{% endcapture %}
+	{% assign trimmed = cards | strip %}
+	{% if trimmed != "" %}
+	<h2>{{ category }}</h2>
+	<div class="grid">
+		{{ cards }}
+	</div>
+	{% endif %}
+	{% endfor %}
 </div>

@@ -13,6 +13,7 @@
 #   title: the card heading and the print cover
 #   logo:  optional cover image for the print view, relative to the guide folder
 #   icon:  the card's icon (see guides.html)
+#   category: optional; lists the guide under that heading, below the others
 - key: lad
   name: LAD User Guide
   title: Lighthouse Aided Dispatch (LAD)
@@ -44,3 +45,15 @@
   title: Team Summary
   description: A card for each of an HQ's teams, with status, members, resources, location and recent history, for a screen on the wall. Refreshed every 3 minutes.
   icon: users
+- key: iap
+  name: IAP Generator Guide
+  title: IAP Generator
+  description: Build an Incident Action Plan from a template and export it as Word, PDF and a data file.
+  icon: clipboard
+  category: Community Projects
+- key: sitrep
+  name: SITREP Generator Guide
+  title: SITREP Generator
+  description: Build a Situation Report, with incident statistics and warnings, and export it as Word, PDF and a data file.
+  icon: clipboard
+  category: Community Projects
