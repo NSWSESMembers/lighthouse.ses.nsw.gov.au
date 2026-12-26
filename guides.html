@@ -49,4 +49,31 @@ description: Guides for using Lighthouse with Beacon.
 			<p>Changes in each Lighthouse release, newest first.</p>
 		</a>
 	</div>
+
+	{% comment %} Community Projects, each shown once its guide has been synced here. {% endcomment %}
+	{% assign iap_guide = site.pages | where: "url", "/preview/guides/iap/" %}
+	{% assign sitrep_guide = site.pages | where: "url", "/preview/guides/sitrep/" %}
+	{% if iap_guide.size > 0 or sitrep_guide.size > 0 %}
+	<h2>Community Projects</h2>
+	<div class="grid">
+		{% if iap_guide.size > 0 %}
+		<div class="card guide-card">
+			<div class="feature-icon">{% include guide-icon.html icon="clipboard" %}</div>
+			<h3><a class="card-title-link" href="/preview/guides/iap/">IAP Generator</a></h3>
+			<p>Build an Incident Action Plan from a template and export it as Word, PDF and a data file.</p>
+			<p class="meta card-foot">New in Lighthouse Development Preview</p>
+			<p class="guide-links"><a href="/preview/guides/iap/">Development Preview</a></p>
+		</div>
+		{% endif %}
+		{% if sitrep_guide.size > 0 %}
+		<div class="card guide-card">
+			<div class="feature-icon">{% include guide-icon.html icon="clipboard" %}</div>
+			<h3><a class="card-title-link" href="/preview/guides/sitrep/">SITREP Generator</a></h3>
+			<p>Build a Situation Report, with incident statistics and warnings, and export it as Word, PDF and a data file.</p>
+			<p class="meta card-foot">New in Lighthouse Development Preview</p>
+			<p class="guide-links"><a href="/preview/guides/sitrep/">Development Preview</a></p>
+		</div>
+		{% endif %}
+	</div>
+	{% endif %}
 </div>
