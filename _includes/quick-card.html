@@ -1,0 +1,14 @@
+{% comment %}
+	One quick reference guide's card on the Guides page. The Print link opens
+	the guide with its print dialog (#print, see _layouts/quick-reference.html).
+{% endcomment %}
+<div class="card guide-card">
+	<div class="feature-icon">{% include guide-icon.html icon=include.page_ref.icon %}</div>
+	<h3><a class="card-title-link" href="{{ include.page_ref.url }}">{{ include.page_ref.title }}</a></h3>
+	<p>{{ include.page_ref.description }}</p>
+	{% if include.preview_only %}<p class="meta card-foot">New in Lighthouse Development Preview</p>{% endif %}
+	<p class="guide-links">
+		<a href="{{ include.page_ref.url }}#print">Print</a>
+		<a href="{{ include.page_ref.url }}">View →</a>
+	</p>
+</div>

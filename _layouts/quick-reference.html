@@ -1,0 +1,43 @@
+---
+layout: default
+---
+{% comment %}
+	A one-page quick reference guide, synced from docs/quick/ in
+	NSWSESMembers/Lighthouse. Prints on one A4 page (see site.css).
+{% endcomment %}
+{% assign stamp = site.data[page.stamp_data] %}
+<style>@page { size: A4; margin: 12mm; }</style>
+<header class="page-head quick-head">
+	<div class="container">
+		<div>
+			<p class="eyebrow"><a href="/guides.html#quick-reference">Quick Reference</a></p>
+			<h1>{{ page.title }}</h1>
+			<p>{{ page.description }}</p>
+		</div>
+		<button class="btn btn-primary" type="button" onclick="window.print()">Print this page</button>
+	</div>
+</header>
+<div class="container page-body">
+	<article class="prose quick-ref">
+		{{ content }}
+		{% if stamp %}<p class="quick-stamp">Written for Lighthouse {{ stamp.version_name }}. Latest version: lighthouse.ses.nsw.gov.au{{ page.url }}</p>{% endif %}
+	</article>
+</div>
+<script>
+	// Print links elsewhere point at #print: open the dialog once the page and its
+	// images have loaded. Chrome may prerender the page on hover, so wait until
+	// it is really being shown.
+	(function () {
+		if (location.hash !== '#print') return;
+		function go() {
+			history.replaceState(null, '', location.pathname);
+			window.print();
+		}
+		function loaded() {
+			if (document.readyState === 'complete') go();
+			else window.addEventListener('load', go, { once: true });
+		}
+		if (document.prerendering) document.addEventListener('prerenderingchange', loaded, { once: true });
+		else loaded();
+	})();
+</script>
