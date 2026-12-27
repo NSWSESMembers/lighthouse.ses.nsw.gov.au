@@ -37,6 +37,7 @@ relative_links:
 #   guide:      the guide's key in _data/guides.yml
 #   guide_root: the guide's base URL; layouts use it to list only that copy's pages
 #   site_root:  prefix for links to the matching What's New / guide copy
+#   quick_root: the same for the one-page quick reference guides (guides/quick/)
 #   stamp_data: which _data file holds the "Written for Lighthouse ..." stamp
 #               (one per copy: every guide is synced from the same commit)
 defaults:
@@ -110,6 +111,14 @@ defaults:
       guide: sitrep
       title_suffix: SITREP Generator Guide
       guide_root: /guides/sitrep/
+      site_root: ""
+      stamp_data: lad_guide
+  - scope:
+      path: "guides/quick"
+    values:
+      layout: quick-reference
+      title_suffix: Quick Reference
+      quick_root: /guides/quick/
       site_root: ""
       stamp_data: lad_guide
   - scope:
@@ -200,6 +209,15 @@ defaults:
       title_suffix: SITREP Generator Guide (Dev Preview)
       guide_root: /preview/guides/sitrep/
       site_root: /preview
+      stamp_data: lad_guide_preview
+      preview: true
+  - scope:
+      path: "preview/guides/quick"
+    values:
+      layout: quick-reference
+      title_suffix: Quick Reference (Dev Preview)
+      quick_root: /preview/guides/quick/
+      site_root: "/preview"
       stamp_data: lad_guide_preview
       preview: true
   - scope:

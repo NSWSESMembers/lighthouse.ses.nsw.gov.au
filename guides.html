@@ -29,6 +29,25 @@ description: Guides for using Lighthouse with Beacon.
 		</a>
 	</div>
 
+	{% comment %}
+		One-page quick reference guides, synced from docs/quick/. One that is only
+		in the Development Preview copy so far links there.
+	{% endcomment %}
+	{% assign quick = site.pages | where: "quick_root", "/guides/quick/" | sort: "nav_order" %}
+	{% assign quick_preview = site.pages | where: "quick_root", "/preview/guides/quick/" | sort: "nav_order" %}
+	{% if quick.size > 0 or quick_preview.size > 0 %}
+	<h2 id="quick-reference">Quick Reference Guides</h2>
+	<p>One page each, to print or keep open beside you.</p>
+	<div class="grid">
+		{% for q in quick %}{% include quick-card.html page_ref=q %}{% endfor %}
+		{% for q in quick_preview %}
+		{% assign stable_url = q.url | remove_first: "/preview" %}
+		{% assign released = quick | where: "url", stable_url %}
+		{% if released.size == 0 %}{% include quick-card.html page_ref=q preview_only=true %}{% endif %}
+		{% endfor %}
+	</div>
+	{% endif %}
+
 	{% comment %} Guides with a category, under its heading once any of them has pages. {% endcomment %}
 	{% assign categories = site.data.guides | map: "category" | compact | uniq %}
 	{% for category in categories %}

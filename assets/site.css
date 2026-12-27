@@ -365,3 +365,34 @@ a.card:hover h3 { color: var(--accent-ink); }
 /* Guide sidebar: the other guides. */
 .sidebar-guides ul { list-style: none; margin: 0 0 .6rem; padding: 0; }
 .sidebar-guides li { margin: 0 0 .35rem; }
+
+/* Quick reference guides (_layouts/quick-reference.html): one A4 page when printed. */
+.quick-head .container { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
+.quick-ref h2 { margin-top: 2rem; }
+.quick-ref td code { white-space: nowrap; }
+.quick-stamp { margin-top: 2rem !important; color: var(--ink-3); font-size: .85rem; overflow-wrap: anywhere; }
+@media print {
+	/* Ink on white, even when the site is in dark mode. */
+	:root:root:root {
+		--bg: #fff; --bg-soft: #f7f5f2; --bg-card: #fff;
+		--ink: #1b2230; --ink-2: #485263; --ink-3: #6b7482;
+		--line: #e7e2db; --line-strong: #d6cfc5;
+		--accent-ink: #a94c06; --code-bg: #f3efe9;
+		color-scheme: light;
+	}
+	.quick-head { padding: 0 0 .5rem; background: none; }
+	.quick-head h1 { font-size: 20pt; }
+	.quick-head p { margin: 0; font-size: 10.5pt; }
+	.quick-head .btn, .preview-banner { display: none; }
+	.quick-head + .page-body { padding-top: .5rem; }
+	.quick-head .container, .quick-head + .page-body { max-width: none; padding-left: 0; padding-right: 0; }
+	.quick-head .eyebrow a { text-decoration: none; }
+	.quick-ref { font-size: 10pt; line-height: 1.35; }
+	.quick-ref h2 { margin: .7rem 0 .25rem; font-size: 13pt; }
+	.quick-ref p, .quick-ref ul { margin-bottom: .4rem; }
+	.quick-ref table { display: table; overflow: visible; width: calc(100% - 2px); margin: .3rem 0 .5rem; font-size: 1em; }
+	.quick-ref th, .quick-ref td { padding: .15rem .5rem; }
+	.quick-ref li { margin: .1rem 0; }
+	.quick-ref img { max-width: 75%; margin: .3rem 0; }
+	.quick-stamp { margin-top: .6rem !important; }
+}
