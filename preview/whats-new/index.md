@@ -22,6 +22,61 @@ Images go in images/ (take them with `npm run lad:shots`, fake data only),
 on the line under their bullet, after a <br>. The home page shows the first three `##` entries, so keep the title short.
 -->
 
+## Backdate Log Entries
+
+*Development Preview · not yet released*
+
+### Lighthouse Aided Dispatch (LAD)
+
+- **Backdate a radio log or ops log entry.** Click **Backdate Entry** below the text box and set when it happened; otherwise the entry is stamped with the time you submit it. A status change made at the same time takes the backdated time too, unless you set its time yourself. See [Backdating an Entry](/preview/guides/lad/logs-and-messages.html#backdating-an-entry).
+
+### Beacon incident page
+
+- **Set when an Instant Radio Log was received.** The dialog now has a **Received** field, set to the time you opened it. Change it to record something that came in earlier.
+
+## Spotlight enhancements
+
+*Development Preview · not yet released*
+
+### Lighthouse Aided Dispatch (LAD)
+
+#### Incident Register
+
+- **Read a cut-off Situation without opening the incident.** If it ends in **…**, rest the mouse on it and the whole text opens in place.
+- **The HQ filter Clear buttons are now Reset** on the Configuration screen. They work as before.
+
+#### Spotlight
+
+- **Update tasking statuses from the keyboard.** New `enroute`, `onsite`, `offsite` and `complete` commands join `calloff`. Each takes a team and an incident, in either order, and only offers what the tasking's status allows. En route, On site and Off site are sent to Beacon when you press Enter; going back a status asks you to press Enter twice. See [Status commands](/preview/guides/lad/spotlight.html#status-commands).
+  <br>![Spotlight ready to set a team On site with an ETC](images/spotlight-status.png)
+- **Several teams at once.** Separate them with commas: `task PAR14,PAR21 8824,8830` tasks both teams to both incidents, and `enroute PAR14,PAR21 8824` sets both En route. `calloff PAR14,PAR21 8824` calls both off with one reason. Names picked from the results go in quotes. If the teams' tasking statuses differ, **Mixed statuses** shows each one. See [Tasking several at once](/preview/guides/lad/spotlight.html#tasking-several-at-once).
+- **Task from the keyboard.** `task` no longer opens a confirmation. Press Enter on **Task** to task straight away, or pick **Task & SMS** to task and then message the team. With several teams or incidents, one message goes to everyone just tasked. Incidents a chosen team is already on are no longer listed.
+- **SMS messages stop at 500 characters.** The Send SMS box now counts against the limit, instead of letting you write a message that fails to send.
+- **Set an ETA or ETC as you go.** Add the number of minutes after the team and incident, e.g. `enroute PAR14 8824 20`.
+- **Log the radio call straight after.** Finish `task` or a status command with `? radio` to open a radio log for the same team and incident. See [Opening a radio log afterwards](/preview/guides/lad/spotlight.html#opening-a-radio-log-afterwards---radio).
+- **Radio log against just a team or just an incident.** `radio` no longer needs both. See [Radio Log command](/preview/guides/lad/spotlight.html#radio-log-command--radio).
+- **Easier to read.** Suggestions show each tasking's status in its usual colour, and the highlighted and hovered rows are clearer, including in dark mode.
+- **Zooming to a radio asset moves the map once.** `find`, picking a team and Zoom to now leave room for the asset's popup, instead of jumping again when the popup opens.
+
+## Teams at a glance on incidents
+
+*Development Preview · not yet released*
+
+### Lighthouse Aided Dispatch (LAD)
+
+- Hover over an incident's status in the Incident Register to see its teams, each with its tasking status and how long ago it was set. See [Incident Register](/preview/guides/lad/incident-register/).
+  <br>![An incident's teams and their tasking statuses](images/incident-status-hint.png)
+
+## Team History and time in status
+
+*Development Preview · not yet released*
+
+### Lighthouse Aided Dispatch (LAD)
+
+- **See a team's history without leaving LAD.** Expand a team and click **Team History** to see when it was activated, who was added to it and what it was tasked to, newest first. See [Team History](/preview/guides/lad/team-register.html#team-history).<br>
+  ![Team History](images/team-history.png)
+- **See how long each team has been in its status.** The Team Register shows the hours beside the status. For Activated teams it turns yellow at 10 hours and red at 12. See [Team Register](/preview/guides/lad/team-register.html).
+
 ## IAP and SITREP Generators
 
 *Development Preview · not yet released*
@@ -34,7 +89,7 @@ Two new tools under **Community Projects** in the Lighthouse menu. Both are stil
 
 ### SITREP Generator
 
-- Write a Situation Report with incident statistics and warnings, export it as Word, PDF and a data file, and start the next issue from that file, with what’s new or changed in red. See the [SITREP Generator guide](/preview/guides/sitrep/).
+- Write a Situation Report with incident statistics and warnings (pick a recent event, or search by number or name, and its name is filled in for you), export it as Word, PDF and a data file, and start the next issue from that file, with what’s new or changed in red. **SES Resources** → **Fetch Field Team Data** counts the active field teams, and the members in the field during the reporting period. Storm damage and hazard tag charts can be added to the statistics. See the [SITREP Generator guide](/preview/guides/sitrep/).
 
 ## Incident photos on the map
 
@@ -46,6 +101,7 @@ Two new tools under **Community Projects** in the Lighthouse menu. Both are stil
 
 - **New map layer: Incident Photos.** Turn it on under **Markers** in the Layers menu to see a small print of each incident's photos just above its marker, with a count when there's more than one. Hover over one to fan its photos out, and click it to open the photo viewer. Clustered incidents share one print, with the cluster's total number of photos. See [Overlay Notes](/preview/guides/lad/situation-map.html#overlay-notes).<br>
   ![An incident's photo print on the LAD map, hovered so its three photos fan out](images/map-incident-photos.png)
+- **Markers layers are grouped.** The **Markers** section of the Layers menu is now split into **Incidents** and **Teams and Assets**. See [Layers](/preview/guides/lad/situation-map.html#layers).
 
 #### Incident Register
 
@@ -61,6 +117,11 @@ Two new tools under **Community Projects** in the Lighthouse menu. Both are stil
 #### Alerts
 
 - **Hear new incidents arrive.** Turn on **Sound on new incidents** under **Configuration** › **Appearance** and LAD plays a tone when a new incident passes your filters. Choose which priorities play the **General** tone, the **Emergency** tone or nothing, and how loud. It's off unless you turn it on, and plays at most once every 10 seconds, except that an Emergency still sounds after a General. See [Sound on New Incidents](/preview/guides/lad/configuration.html#sound-on-new-incidents).
+
+#### Spotlight
+
+- **A one-page Spotlight guide to print.** The new [Spotlight quick reference](/preview/guides/quick/spotlight.html) lists every command with an example, the keys, and what to do when something doesn't match.
+- **Spotlight's help no longer says it searches by sector.** It never did.
 
 #### Team Register
 
@@ -224,7 +285,7 @@ Two new tools under **Community Projects** in the Lighthouse menu. Both are stil
 
 #### On Production Beacon
 
-- **LAD always loads at least one headquarters on Production Beacon.** An empty Teams or Incidents filter, including after **Clear**, now uses your Beacon focus unit instead of loading every unit. Train and Dev Beacon can still load all units. See [Clearing Headquarters](/preview/guides/lad/configuration.html#clearing-headquarters).
+- **LAD always loads at least one headquarters on Production Beacon.** An empty Teams or Incidents filter, including after **Clear**, now uses your Beacon focus unit instead of loading every unit. Train and Dev Beacon can still load all units. See [Resetting Headquarters](/preview/guides/lad/configuration.html#resetting-headquarters).
 - **Each Beacon keeps its own LAD Configuration.** Changes on Train or Dev Beacon no longer carry over to Production Beacon, or the other way around. Train and Dev go back to the default settings the first time you open them after this update.
 
 ### Lighthouse map in Beacon
